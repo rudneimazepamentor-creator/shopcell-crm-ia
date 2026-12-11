@@ -1,0 +1,7 @@
+{
+  "url": "http://127.0.0.1:4088",
+  "nome": "minha-loja",
+  "token": "<token da instância na Evolution GO — nunca a chave global>",
+  "segredo": "<segredo do webhook, gere um aleatório>",
+  "webhook": "http://<ip-do-app-visto-pela-GO>:3210/api/whatsapp-go/evento"
+}

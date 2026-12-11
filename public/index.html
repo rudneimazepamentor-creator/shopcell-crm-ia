@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopCell · CRM com IA</title>
+<style>
+:root{--bg:#0b0f17;--card:#131a26;--card2:#1a2333;--line:#243045;--tx:#e8edf5;--mut:#8a97ad;--acc:#22c55e;--acc2:#16a34a;--amb:#f59e0b;--red:#ef4444}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--card2);color:var(--tx)}
+button.pri{background:var(--acc);color:#04130a;font-weight:600}button.pri:hover{background:var(--acc2)}
+button.ghost{background:transparent;border:1px solid var(--line)}
+input,textarea,select{font:inherit;background:#0e1420;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+textarea{resize:vertical}
+header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:#0d131e;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.3px}.logo b{color:var(--acc)}
+nav{display:flex;gap:6px;margin-left:12px}nav button{background:transparent;color:var(--mut)}nav button.on{background:var(--card2);color:var(--tx)}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;background:var(--card2);font-size:12.5px;color:var(--mut)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red)}.dot.ok{background:var(--acc);box-shadow:0 0 0 4px #22c55e22}.dot.w{background:var(--amb)}
+.sp{flex:1}
+main{padding:20px 22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi small{color:var(--mut)}.kpi div{font-size:24px;font-weight:700;margin-top:2px}
+.board{display:grid;grid-template-columns:repeat(6,minmax(190px,1fr));gap:12px;overflow-x:auto}
+.col{background:#0e1420;border:1px solid var(--line);border-radius:14px;padding:10px;min-height:340px}
+.col h3{margin:2px 4px 10px;font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);display:flex;justify-content:space-between}
+.cardc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.cardc:hover{border-color:#3a4a66;transform:translateY(-1px)}
+.cardc .n{font-weight:600}.cardc .i{color:var(--mut);font-size:12.5px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:#22c55e1f;color:#86efac;margin-top:6px;display:inline-block}
+.tag.off{background:#94a3b81f;color:var(--mut)}.tag.p{background:#f59e0b22;color:#fcd34d}.tag.w{background:#a78bfa22;color:#c4b5fd}
+.val{float:right;font-weight:700;color:#86efac;font-size:12.5px}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(520px,100%);background:#0d131e;border-left:1px solid var(--line);display:none;flex-direction:column;z-index:10;box-shadow:-20px 0 60px #0008}
+.drawer.on{display:flex}
+.dh{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.dh .t{font-weight:700;font-size:16px}.dh small{color:var(--mut)}
+.meta{padding:10px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;color:var(--mut)}
+.meta b{color:var(--tx);font-weight:600}
+.chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:6px;background:#0a0e15}
+.m{max-width:80%;padding:8px 11px;border-radius:12px;white-space:pre-wrap;word-wrap:break-word}
+.m.c{background:var(--card2);align-self:flex-start;border-top-left-radius:4px}
+.m.ia{background:#14532d;align-self:flex-end;border-top-right-radius:4px}
+.m.eq{background:#1e3a8a;align-self:flex-end;border-top-right-radius:4px}
+.m small{display:block;font-size:10.5px;color:#ffffff88;margin-top:3px;text-align:right}
+.typing{align-self:flex-end;color:#86efac;font-size:12px;padding:4px 8px}
+.send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.box h2{margin:0 0 4px;font-size:17px}.box p.s{color:var(--mut);margin:0 0 14px}
+.qr{background:#fff;border-radius:14px;padding:12px;display:inline-block}
+.pin{font:700 30px ui-monospace,monospace;letter-spacing:6px;background:#0e1420;padding:14px 18px;border-radius:12px;display:inline-block}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:500;font-size:12.5px}
+td input,td textarea{padding:6px 8px;font-size:13px}
+.login{max-width:360px;margin:12vh auto;text-align:center}
+.err{color:#fca5a5;margin-top:8px;min-height:18px}
+.hint{font-size:12.5px;color:var(--mut);margin-top:6px}
+.empty{color:var(--mut);font-size:12.5px;padding:8px 4px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.panel{grid-template-columns:1fr}nav{margin-left:0}header{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => v == null ? '' : 'R$ ' + Number(v).toLocaleString('pt-BR', {minimumFractionDigits: 0, maximumFractionDigits: 2});
+const hora = iso => iso ? new Date(iso).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'}) : '';
+const tel = f => { f = String(f||''); return f.length >= 12 ? `+${f.slice(0,2)} (${f.slice(2,4)}) ${f.slice(4,-4)}-${f.slice(-4)}` : f; };
+const ETAPAS = [['novo','Novo'],['conversando','Em conversa'],['proposta','Proposta'],['fechado','Fechado'],['perdido','Perdido'],['humano','Com a equipe']];
+let S = null, aba = 'painel', aberto = null, editando = false;
+
+async function api(m, u, b) {
+  const r = await fetch('/api' + u, {method: m, headers: {'content-type': 'application/json'}, body: b ? JSON.stringify(b) : undefined});
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && u !== '/login') { S = null; telaLogin(); throw new Error('login'); }
+  if (!r.ok) throw new Error(j.erro || 'Erro ' + r.status);
+  return j;
+}
+
+function telaLogin() {
+  if (document.getElementById('fl')) return;
+  $('#app').innerHTML = `<div class="login box"><div class="logo" style="font-size:28px">Shop<b>Cell</b></div>
+    <p class="s" style="margin:6px 0 18px">CRM com vendedora de IA no WhatsApp</p>
+    <form id="fl"><input id="sn" type="password" placeholder="Senha" autofocus><button class="pri" style="width:100%;margin-top:10px">Entrar</button></form>
+    <div class="err" id="le"></div></div>`;
+  $('#fl').onsubmit = async e => { e.preventDefault();
+    try { await api('POST', '/login', {senha: $('#sn').value}); iniciar(); } catch (x) { $('#le').textContent = x.message; } };
+}
+
+function topo() {
+  const w = S.whatsapp, ok = w.estado === 'conectado';
+  return `<header><div class="logo">Shop<b>Cell</b></div>
+    <nav>${[['painel','Funil de vendas'],['whats','WhatsApp & IA'],['catalogo','Catálogo'],['vitrine','Vitrine']].map(([k,t]) => `<button class="${aba===k?'on':''}" onclick="ir('${k}')">${t}</button>`).join('')}</nav>
+    <div class="sp"></div>
+    <span class="pill"><span class="dot ${ok?'ok':(w.estado==='desconectado'?'':'w')}"></span>${ok ? 'WhatsApp ' + esc(tel(w.fone) || 'conectado') : 'WhatsApp ' + ({qr:'aguardando QR',pareando:'aguardando código',conectando:'conectando…',reconectando:'reconectando…'}[w.estado] || 'desconectado')}</span>
+    <span class="pill"><span class="dot ${S.config.ia.ligada?'ok':''}"></span>IA ${S.config.ia.ligada ? 'ligada' : 'desligada'} · ${S.config.ia.fones.length} nº de teste</span>
+  </header>`;
+}
+
+function painel() {
+  const cs = S.contatos;
+  const soma = cs.filter(c => c.etapa === 'fechado').reduce((a, c) => a + (c.valor || 0), 0);
+  const pipe = cs.filter(c => c.etapa === 'proposta').reduce((a, c) => a + (c.valor || 0), 0);
+  return `<div class="kpis">
+    <div class="kpi"><small>Conversas</small><div>${cs.length}</div></div>
+    <div class="kpi"><small>Em proposta</small><div>${cs.filter(c=>c.etapa==='proposta').length} <span style="font-size:14px;color:var(--mut)">${brl(pipe)}</span></div></div>
+    <div class="kpi"><small>Vendas fechadas</small><div style="color:#86efac">${brl(soma) || 'R$ 0'}</div></div>
+    <div class="kpi"><small>Atendidas pela IA</small><div>${cs.filter(c=>c.na_lista).length}</div></div></div>
+  <div class="board">${ETAPAS.map(([k,t]) => { const l = cs.filter(c => c.etapa === k);
+    return `<div class="col"><h3>${t}<span>${l.length}</span></h3>${l.map(card).join('') || '<div class="empty">—</div>'}</div>`; }).join('')}</div>`;
+}
+function card(c) {
+  const tag = c.escrevendo ? '<span class="tag w">IA digitando…</span>' : c.ia_atende ? '<span class="tag">IA atendendo</span>' : c.ia_pausada ? '<span class="tag p">IA pausada</span>' : !c.na_lista ? '<span class="tag off">fora do teste</span>' : '<span class="tag off">IA desligada</span>';
+  return `<div class="cardc" onclick="abrir(${c.id})"><span class="val">${c.valor ? brl(c.valor) : ''}</span><div class="n">${esc(c.nome || tel(c.fone))}</div>
+    <div class="i">${esc(c.interesse || (c.ultima ? c.ultima.texto : ''))}</div>${tag}</div>`;
+}
+
+function whats() {
+  const w = S.whatsapp, k = S.config;
+  let con;
+  if (w.estado === 'conectado') con = `<div class="sw"><span class="dot ok"></span>Conectado ${esc(tel(w.fone))} ${w.nome ? '· ' + esc(w.nome) : ''}</div>
+     <p class="hint">As mensagens que chegam nesse WhatsApp aparecem no funil. A IA só responde aos números de teste ao lado.</p>
+     <div class="row"><button class="ghost" onclick="desconectar()">Desconectar</button></div>`;
+  else if (w.estado === 'qr' && w.qr) con = `<p class="s">No celular: <b>WhatsApp → Configurações → Aparelhos conectados → Conectar aparelho</b> e aponte para o QR.</p>
+     <div class="qr"><img src="${w.qr}" width="260" height="260" alt="QR"></div><div class="row"><button class="ghost" onclick="desconectar()">Cancelar</button></div>`;
+  else if (w.estado === 'pareando' && w.pin) con = `<p class="s">No celular: <b>Aparelhos conectados → Conectar aparelho → Conectar com número de telefone</b> e digite:</p>
+     <div class="pin">${esc(w.pin.slice(0,4))}-${esc(w.pin.slice(4))}</div><div class="row"><button class="ghost" onclick="desconectar()">Cancelar</button></div>`;
+  else if (['conectando','reconectando','qr','pareando'].includes(w.estado)) con = `<p class="s">Preparando a conexão…</p>`;
+  else con = `<p class="s">Conecte o WhatsApp da loja lendo um QR Code ou com um código pelo número.</p>
+     <div class="row"><button class="pri" onclick="conectar()">Conectar com QR Code</button></div>
+     <div class="row"><input id="tc" placeholder="ou número do WhatsApp da loja (DDD + número)"><button onclick="conectar($('#tc').value)">Gerar código</button></div>
+     ${w.erro ? `<div class="err">${esc(w.erro)}</div>` : ''}`;
+  return `<div class="panel">
+    <div class="box"><h2>WhatsApp da loja</h2>${con}</div>
+    <div class="box"><h2>Vendedora de IA</h2><p class="s">${esc(k.atendente)}, assistente virtual da ${esc(k.loja)}: atende, recomenda, negocia e fecha pelo catálogo.</p>
+      <label class="sw"><input type="checkbox" style="width:auto" ${k.ia.ligada?'checked':''} onchange="salvar({ligada:this.checked})"> IA ligada</label>
+      <div style="margin-top:14px"><b>Números de teste</b> <span class="hint">— a IA responde SÓ a estes (um por linha)</span>
+      <textarea id="nums" rows="3" onfocus="editando=true" onblur="editando=false" placeholder="41999998888">${esc(k.ia.fones.join('\n'))}</textarea>
+      <div class="row"><button class="pri" onclick="salvar({fones:$('#nums').value})">Salvar números</button></div></div>
+      <div style="margin-top:14px"><b>Condições da loja</b> <span class="hint">— pagamento, garantia, entrega (a IA só promete o que está aqui)</span>
+      <textarea id="cond" rows="8" onfocus="editando=true" onblur="editando=false">${esc(k.condicoes)}</textarea>
+      <div class="row"><button onclick="salvar({condicoes:$('#cond').value})">Salvar condições</button></div></div>
+    </div></div>`;
+}
+
+function vitrine() {
+  return `<div class="row" style="margin:0 0 12px"><b>Loja virtual</b><span class="hint" style="margin:0">— mesmo catálogo; o carrinho fecha no WhatsApp da loja e a IA atende</span><div class="sp"></div>
+    <a href="/loja" target="_blank" rel="noopener"><button class="pri">Abrir a loja em nova aba</button></a></div>
+    <iframe id="vit" src="/loja" style="width:100%;height:calc(100vh - 150px);border:1px solid var(--line);border-radius:16px;background:#fff"></iframe>`;
+}
+let PRODS = [];
+function catalogo() {
+  return `<div class="box"><h2>Catálogo</h2><p class="s">A IA vende só o que está aqui, com estes preços e estoque. Valores de exemplo: edite à vontade.</p>
+  <table><thead><tr><th style="width:24%">Produto</th><th style="width:12%">Categoria</th><th style="width:11%">Preço (R$)</th><th style="width:7%">Estoque</th><th>Detalhes</th><th style="width:120px"></th></tr></thead><tbody>
+  ${PRODS.map(p => `<tr data-id="${p.id}"><td><input value="${esc(p.nome)}" data-k="nome"></td><td><input value="${esc(p.categoria)}" data-k="categoria"></td>
+    <td><input value="${p.valor ?? ''}" data-k="valor"></td><td><input value="${p.estoque}" data-k="estoque"></td><td><textarea rows="2" data-k="detalhes">${esc(p.detalhes)}</textarea></td>
+    <td><button onclick="salvarP(${p.id})">Salvar</button> <button class="ghost" onclick="apagarP(${p.id})">✕</button></td></tr>`).join('')}
+  <tr data-id="novo"><td><input placeholder="Novo produto" data-k="nome"></td><td><input data-k="categoria"></td><td><input data-k="valor"></td><td><input data-k="estoque" value="1"></td><td><textarea rows="2" data-k="detalhes"></textarea></td><td><button class="pri" onclick="salvarP('novo')">Adicionar</button></td></tr>
+  </tbody></table></div>`;
+}
+const linhaP = id => { const o = {}; document.querySelectorAll(`tr[data-id="${id}"] [data-k]`).forEach(e => o[e.dataset.k] = e.value); return o; };
+async function salvarP(id) { try { if (id === 'novo') await api('POST', '/produtos', linhaP(id)); else await api('PUT', '/produtos/' + id, linhaP(id)); await carregarP(); } catch (e) { alertar(e.message); } }
+async function apagarP(id) { await api('DELETE', '/produtos/' + id); await carregarP(); }
+async function carregarP() { PRODS = await api('GET', '/produtos'); desenhar(); }
+
+function desenhar() {
+  if (!S) return;
+  const corpo = aba === 'painel' ? painel() : aba === 'whats' ? whats() : aba === 'vitrine' ? vitrine() : catalogo();
+  $('#app').innerHTML = topo() + `<main>${corpo}</main>` + `<div class="drawer ${aberto?'on':''}" id="dw"></div>`;
+  if (aberto) desenharConversa();
+}
+function ir(k) { aba = k; if (k === 'catalogo') carregarP(); else desenhar(); }
+
+async function desenharConversa(rolar) {
+  const c = S.contatos.find(x => x.id === aberto); if (!c) return;
+  const ms = await api('GET', `/contatos/${c.id}/mensagens`);
+  const dw = $('#dw'); if (!dw) return;
+  const ch = dw.querySelector('.chat'); const noFim = !ch || ch.scrollHeight - ch.scrollTop - ch.clientHeight < 60;
+  const txt = dw.querySelector('#tx') ? dw.querySelector('#tx').value : '';
+  dw.innerHTML = `<div class="dh"><div><div class="t">${esc(c.nome || tel(c.fone))}</div><small>${esc(tel(c.fone))}</small></div><div class="sp"></div>
+      <select style="width:auto" onchange="mudarEtapa(${c.id},this.value)">${ETAPAS.map(([k,t]) => `<option value="${k}" ${c.etapa===k?'selected':''}>${t}</option>`).join('')}</select>
+      <button class="ghost" onclick="fechar()">✕</button></div>
+    <div class="meta"><div>Interesse<br><b>${esc(c.interesse || '—')}</b></div><div>Valor<br><b>${c.valor ? brl(c.valor) : '—'}</b></div>
+      <div style="grid-column:1/3">Resumo da IA<br><b>${esc(c.resumo || '—')}</b></div>
+      <div style="grid-column:1/3">${!c.na_lista ? 'Número fora da lista de teste: a IA não responde.' : c.ia_pausada
+        ? `IA pausada nesta conversa. <button style="padding:4px 10px" onclick="iaConversa(${c.id},true)">Devolver para a IA</button>`
+        : `IA atendendo. <button class="ghost" style="padding:4px 10px" onclick="iaConversa(${c.id},false)">Assumir conversa</button>`}</div></div>
+    <div class="chat">${ms.map(m => `<div class="m ${m.de_mim ? (m.autor==='ia'?'ia':'eq') : 'c'}">${esc(m.texto)}<small>${m.de_mim ? (m.autor==='ia'?'IA · ':'Equipe · ') : ''}${hora(m.em)}</small></div>`).join('')}
+      ${c.escrevendo ? '<div class="typing">IA escrevendo…</div>' : ''}</div>
+    <form class="send" onsubmit="enviar(event,${c.id})"><input id="tx" placeholder="Responder como equipe (pausa a IA por 1 h)" autocomplete="off"><button class="pri">Enviar</button></form>`;
+  const nch = dw.querySelector('.chat'); if (noFim || rolar) nch.scrollTop = nch.scrollHeight;
+  const tx = dw.querySelector('#tx'); tx.value = txt; tx.onfocus = () => editando = true; tx.onblur = () => editando = false;
+}
+function abrir(id) { aberto = id; desenhar(); desenharConversa(true); }
+function fechar() { aberto = null; desenhar(); }
+async function mudarEtapa(id, e) { await api('PUT', '/contatos/' + id, {etapa: e}); await atualizar(true); }
+async function iaConversa(id, on) { await api('PUT', '/contatos/' + id, {ia: on}); await atualizar(true); }
+async function enviar(ev, id) { ev.preventDefault(); const t = $('#tx').value.trim(); if (!t) return;
+  try { await api('POST', `/contatos/${id}/enviar`, {texto: t}); $('#tx').value = ''; editando = false; await atualizar(true); } catch (e) { alertar(e.message); } }
+async function conectar(f) { try { S.whatsapp = await api('POST', '/whatsapp/conectar', f ? {telefone: f} : {}); desenhar(); } catch (e) { alertar(e.message); } }
+async function desconectar() { S.whatsapp = await api('POST', '/whatsapp/desconectar'); desenhar(); }
+async function salvar(b) { try { await api('PUT', '/config', b); editando = false; await atualizar(true); } catch (e) { alertar(e.message); } }
+function alertar(m) { const d = document.createElement('div'); d.textContent = m; d.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#7f1d1d;padding:10px 16px;border-radius:10px;z-index:20'; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
+
+async function atualizar(forcar) {
+  try { S = await api('GET', '/estado'); } catch { return; }
+  const h = document.querySelector('header');
+  if (!forcar && h && (editando || aba === 'catalogo' || aba === 'vitrine')) { h.outerHTML = topo(); if (aberto && !editando) desenharConversa(); return; }
+  desenhar();
+}
+async function iniciar() { await atualizar(true); if (!window._t) window._t = setInterval(atualizar, 2500); }
+iniciar().catch(() => {});
+</script>
+</body>
+</html>

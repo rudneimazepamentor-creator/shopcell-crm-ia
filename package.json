@@ -1,0 +1,9 @@
+{
+  "name": "shopcell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShopCell — CRM com vendedora de IA no WhatsApp (demonstração)",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js" },
+  "dependencies": { "better-sqlite3": "^12.11.1", "express": "^5.3.0", "qrcode": "^1.5.4" }
+}
